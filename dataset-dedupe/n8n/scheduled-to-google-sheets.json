@@ -1,0 +1,142 @@
+{
+  "name": "Dataset Merge & Dedupe: scheduled run to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Dataset Merge & Dedupe to Google Sheets\n\nRuns the **Dataset Merge & Dedupe** Actor on Apify every morning and appends the rows to a Google Sheet.\n\n**Set up**\n- Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`. Never paste the token into a node.\n- Edit the JSON body in *Run Dataset Merge & Dedupe* for your case.\n- Pick your sheet in the last node and create a tab named `Unique rows`.\n\nPay-per-event: `maxTotalChargeUsd=0.50` in the URL caps each run.",
+        "height": 360,
+        "width": 420
+      },
+      "id": "ea12a6e8-b063-5732-8c2d-f734718ade01",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "cd68030c-f738-5620-bbc5-a321d424ab82",
+      "name": "Every morning at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/albamediagroup~alba-dataset-dedupe/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=0.50",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"items\": [\n    {\n      \"name\": \"Acme Inc\",\n      \"domain\": \"acme.com\"\n    },\n    {\n      \"name\": \"Acme Inc\",\n      \"domain\": \"acme.com\"\n    },\n    {\n      \"name\": \"Beta LLC\",\n      \"domain\": \"beta.io\"\n    }\n  ],\n  \"matchFields\": [\n    {\n      \"field\": \"name\",\n      \"kind\": \"company\"\n    },\n    {\n      \"field\": \"domain\",\n      \"kind\": \"domain\",\n      \"weight\": 2\n    }\n  ],\n  \"threshold\": 90,\n  \"matchMode\": \"fuzzy\",\n  \"mergeStrategy\": \"mostComplete\",\n  \"output\": \"unique\"\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "307ff49a-1a6b-5f36-b46c-928e27d37d8a",
+      "name": "Run Dataset Merge & Dedupe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Google Sheets needs flat values: arrays become comma-separated text, objects become JSON.\nreturn $input.all().map(item => {\n  const row = {};\n  for (const [k, v] of Object.entries(item.json)) {\n    row[k] = Array.isArray(v) && v.every(x => typeof x !== 'object') ? v.join(', ')\n      : (v !== null && typeof v === 'object') ? JSON.stringify(v) : v;\n  }\n  return { json: row };\n});"
+      },
+      "id": "9ffddc37-10c6-53c5-9e80-da5e36328fb0",
+      "name": "Flatten for Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Unique rows"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "c5a9127b-de8b-5555-9c5f-2a5b69d60186",
+      "name": "Append to sheet Unique rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Run Dataset Merge & Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Dataset Merge & Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Flatten for Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten for Sheets": {
+      "main": [
+        [
+          {
+            "node": "Append to sheet Unique rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

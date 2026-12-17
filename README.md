@@ -7,10 +7,14 @@ This repository contains examples and documentation only. It contains no Actor s
 | Tool | What it does | Status | Folder |
 |---|---|---|---|
 | [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar) | Public tenders that fit your company, scored 0-100 with reasons (EU TED, UK Find a Tender, World Bank, CanadaBuys, SAM.gov) | Live | [tender-radar](tender-radar) |
-| Dataset Merge & Dedupe | Merge datasets and remove exact and fuzzy duplicates, with explained scores | In Apify review | [dataset-dedupe](dataset-dedupe) |
-| Domain Expiry Monitor | Expiry dates, registrar and status from official RDAP registries | In Apify review | [domain-monitor](domain-monitor) |
-| AI Readiness Audit | Website score for AI search and assistants (GEO/AEO), with top fixes | In Apify review | [ai-readiness-audit](ai-readiness-audit) |
-| SEC EDGAR Radar | New SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker | In Apify review | [sec-edgar-radar](sec-edgar-radar) |
+| Dataset Merge & Dedupe | Merge datasets and remove exact and fuzzy duplicates, with explained scores | Not public yet | [dataset-dedupe](dataset-dedupe) |
+| Domain Expiry Monitor | Expiry dates, registrar and status from official RDAP registries | Not public yet | [domain-monitor](domain-monitor) |
+| AI Readiness Audit | Website score for AI search and assistants (GEO/AEO), with top fixes | Not public yet | [ai-readiness-audit](ai-readiness-audit) |
+| SEC EDGAR Radar | New SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker | Not public yet | [sec-edgar-radar](sec-edgar-radar) |
+| Product Recall Radar | US product recalls from CPSC and FDA in one format, with monitoring | Not public yet | [recall-radar](recall-radar) |
+| Company Website Finder | Company names to official websites and domains, with confidence | Not public yet | [company-website-finder](company-website-finder) |
+| GitHub Repo Health | Stars, license, releases, OpenSSF score and a 0-100 health score per repo | Not public yet | [github-repo-health](github-repo-health) |
+| Website Tech Stack & Email Security | CMS, analytics, hosting, email provider, SPF, DMARC and SSL expiry per site | Not public yet | [website-tech-profile](website-tech-profile) |
 
 ## Use it from an AI agent (MCP)
 Point any MCP client to the hosted Apify MCP server with the tool you want:
@@ -23,7 +27,9 @@ Sign in with Apify OAuth, or send `Authorization: Bearer <APIFY_TOKEN>`. Step-by
 
 ## Use it from code or no-code
 1. **API.** Each tool folder has `api/run.sh` and `api/run.py`. Set `APIFY_TOKEN` and run. Each script caps spend per run with `MAX_CHARGE_USD`.
-2. **n8n, Make, Zapier.** See [integrations](integrations). Tender Radar has a ready n8n workflow.
+2. **n8n.** Every tool folder has an n8n workflow in `n8n/`: import it, add a Header Auth credential with your token, pick a Google Sheet. Tender Radar's workflow writes only new and changed tenders.
+3. **Make, Zapier.** Use Apify's official app: *Run an Actor*, then *Get dataset items*. See [integrations](integrations).
+4. **Schedules and webhooks on Apify.** In Apify Console, create a Schedule for the Actor with your saved input, and add a webhook on *Run succeeded* to send the results to your own system. Tools with a monitoring mode then return only new or changed rows.
 
 ## Pricing and safety
 - Pay per result on Apify (pay-per-event). Set a spending cap per run.

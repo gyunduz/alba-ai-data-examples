@@ -29,3 +29,7 @@ Sign in with Apify OAuth in clients that support it, or send `Authorization: Bea
 - "Which of these 200 domains expire in the next 60 days?"
 - "Audit example.com for AI search readiness and give me the top 3 fixes."
 - "Show the last 8-K filings for NVDA and MSFT with item labels."
+- "Any CPSC or FDA recalls this week that mention button batteries?"
+- "Find the official websites of these 50 companies."
+- "Compare the GitHub health of requests, httpx and aiohttp."
+- "What CMS and email provider do these 20 competitor sites use, and do they have DMARC?"

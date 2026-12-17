@@ -1,0 +1,142 @@
+{
+  "name": "Product Recall Radar (CPSC & FDA): scheduled run to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Product Recall Radar (CPSC & FDA) to Google Sheets\n\nRuns the **Product Recall Radar (CPSC & FDA)** Actor on Apify every morning and appends the rows to a Google Sheet.\n\n**Set up**\n- Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`. Never paste the token into a node.\n- Edit the JSON body in *Run Product Recall Radar (CPSC & FDA)* for your case.\n- Pick your sheet in the last node and create a tab named `Recalls`.\n\nPay-per-event: `maxTotalChargeUsd=0.50` in the URL caps each run.",
+        "height": 360,
+        "width": 420
+      },
+      "id": "30de686c-cd58-51d9-8367-84ef6db185b8",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "b28e5a0e-16c7-54a1-ae34-0e201488b423",
+      "name": "Every morning at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/albamediagroup~alba-recall-radar/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=0.50",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"sources\": [\n    \"cpsc\",\n    \"fda-food\",\n    \"fda-drug\",\n    \"fda-device\"\n  ],\n  \"sinceDays\": 30,\n  \"keywords\": [\n    \"battery\",\n    \"baby\"\n  ],\n  \"maxResultsPerSource\": 20,\n  \"monitoringMode\": false,\n  \"monitorName\": \"my-watchlist\"\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "a82689c6-64e8-5a79-9c4d-df02fe136a5d",
+      "name": "Run Product Recall Radar (CPSC & FDA)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Google Sheets needs flat values: arrays become comma-separated text, objects become JSON.\nreturn $input.all().map(item => {\n  const row = {};\n  for (const [k, v] of Object.entries(item.json)) {\n    row[k] = Array.isArray(v) && v.every(x => typeof x !== 'object') ? v.join(', ')\n      : (v !== null && typeof v === 'object') ? JSON.stringify(v) : v;\n  }\n  return { json: row };\n});"
+      },
+      "id": "e5e02804-85df-58bd-acd7-098ca083cad8",
+      "name": "Flatten for Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Recalls"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "eada5f9d-2a75-5b63-ae65-b77500a60429",
+      "name": "Append to sheet Recalls",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Run Product Recall Radar (CPSC & FDA)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Product Recall Radar (CPSC & FDA)": {
+      "main": [
+        [
+          {
+            "node": "Flatten for Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten for Sheets": {
+      "main": [
+        [
+          {
+            "node": "Append to sheet Recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

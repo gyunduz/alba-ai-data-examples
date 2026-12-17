@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-website-tech-profile",
+  "title": "Website Tech Stack & Email Security Checker",
+  "description": "Find a website's tech stack, email provider, SPF, DMARC and SSL expiry, in bulk.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-website-tech-profile",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "website-tech-profile"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-website-tech-profile",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

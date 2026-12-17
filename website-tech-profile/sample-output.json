@@ -1,0 +1,49 @@
+[
+  {
+    "input": "example.com",
+    "domain": "example.com",
+    "url": "https://example.com/",
+    "statusCode": 200,
+    "title": "Example Domain",
+    "pageRead": true,
+    "technologies": [
+      "Cloudflare"
+    ],
+    "technologyCount": 1,
+    "cms": [],
+    "ecommerce": [],
+    "hosting": [
+      "Cloudflare"
+    ],
+    "analytics": [],
+    "advertising": [],
+    "chat": [],
+    "payments": [],
+    "missingSecurityHeaders": [
+      "strict-transport-security",
+      "content-security-policy",
+      "x-frame-options",
+      "x-content-type-options",
+      "referrer-policy",
+      "permissions-policy"
+    ],
+    "emailDomain": "example.com",
+    "mxHosts": [],
+    "acceptsEmail": false,
+    "emailProvider": "no email (no MX record)",
+    "spfRecord": "v=spf1 -all",
+    "spfPolicy": "fail (-all)",
+    "dmarcPolicy": "reject",
+    "dnsProvider": "Cloudflare",
+    "httpsWorks": true,
+    "tlsValid": true,
+    "tlsVersion": "TLSv1.3",
+    "tlsIssuer": "SSL Corporation",
+    "tlsExpiresAt": "2027-02-22T23:53:08+00:00",
+    "tlsDaysLeft": 67,
+    "riskFlags": [
+      "no-hsts"
+    ],
+    "checkedAt": "2026-12-17T19:44:31+00:00"
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "name": "Company Website Finder (name to domain): scheduled run to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Company Website Finder (name to domain) to Google Sheets\n\nRuns the **Company Website Finder (name to domain)** Actor on Apify every morning and appends the rows to a Google Sheet.\n\n**Set up**\n- Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`. Never paste the token into a node.\n- Edit the JSON body in *Run Company Website Finder (name to domain)* for your case.\n- Pick your sheet in the last node and create a tab named `Companies`.\n\nPay-per-event: `maxTotalChargeUsd=0.50` in the URL caps each run.",
+        "height": 360,
+        "width": 420
+      },
+      "id": "dc50a527-002a-56a3-bafd-a65f32788281",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "0026eb49-4e2e-57ae-b6dd-cbdb2af74253",
+      "name": "Every morning at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/albamediagroup~alba-company-website-finder/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=0.50",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    \"Siemens | DE\",\n    \"Shopify\",\n    \"Patagonia\"\n  ],\n  \"language\": \"en\",\n  \"guessDomains\": true,\n  \"includeNotFound\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "74d634f2-3a2a-596b-9b51-7639697805a8",
+      "name": "Run Company Website Finder (name to domain)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Google Sheets needs flat values: arrays become comma-separated text, objects become JSON.\nreturn $input.all().map(item => {\n  const row = {};\n  for (const [k, v] of Object.entries(item.json)) {\n    row[k] = Array.isArray(v) && v.every(x => typeof x !== 'object') ? v.join(', ')\n      : (v !== null && typeof v === 'object') ? JSON.stringify(v) : v;\n  }\n  return { json: row };\n});"
+      },
+      "id": "f4c3b16a-e021-5887-aded-722c45580cc5",
+      "name": "Flatten for Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "aed57add-dc47-5650-9336-94ba34445e11",
+      "name": "Append to sheet Companies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Run Company Website Finder (name to domain)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Company Website Finder (name to domain)": {
+      "main": [
+        [
+          {
+            "node": "Flatten for Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten for Sheets": {
+      "main": [
+        [
+          {
+            "node": "Append to sheet Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -3,8 +3,24 @@
 > Apify Actors by ALBA AI DATA, usable by AI agents through the hosted Apify MCP server (https://mcp.apify.com?tools=albamediagroup/<actor-name>) and from code, n8n, Make and Zapier. Pay per result.
 
 ## Tools
-- [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar): public tenders that fit a company, scored 0-100 with reasons, from EU TED, UK Find a Tender, World Bank, CanadaBuys and SAM.gov. MCP tool name: albamediagroup--alba-tender-radar
+- [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar): public tenders that fit your company, scored 0-100 with reasons (EU TED, UK Find a Tender, World Bank, CanadaBuys, SAM.gov). MCP tool name: albamediagroup--alba-tender-radar
+- [Dataset Merge & Dedupe](https://apify.com/albamediagroup/alba-dataset-dedupe): merge datasets and remove exact and fuzzy duplicates, with explained scores. MCP tool name: albamediagroup--alba-dataset-dedupe (not public yet)
+- [Domain Expiry Monitor](https://apify.com/albamediagroup/alba-domain-monitor): expiry dates, registrar and status from official RDAP registries. MCP tool name: albamediagroup--alba-domain-monitor (not public yet)
+- [AI Readiness Audit](https://apify.com/albamediagroup/alba-ai-readiness-audit): website score for AI search and assistants (GEO/AEO), with top fixes. MCP tool name: albamediagroup--alba-ai-readiness-audit (not public yet)
+- [SEC EDGAR Radar](https://apify.com/albamediagroup/alba-sec-edgar-radar): new SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker. MCP tool name: albamediagroup--alba-sec-edgar-radar (not public yet)
+- [Product Recall Radar](https://apify.com/albamediagroup/alba-recall-radar): uS product recalls from CPSC and FDA in one format, with monitoring. MCP tool name: albamediagroup--alba-recall-radar (not public yet)
+- [Company Website Finder](https://apify.com/albamediagroup/alba-company-website-finder): company names to official websites and domains, with confidence. MCP tool name: albamediagroup--alba-company-website-finder (not public yet)
+- [GitHub Repo Health](https://apify.com/albamediagroup/alba-github-repo-health): stars, license, releases, OpenSSF score and a 0-100 health score per repo. MCP tool name: albamediagroup--alba-github-repo-health (not public yet)
+- [Website Tech Stack & Email Security](https://apify.com/albamediagroup/alba-website-tech-profile): cMS, analytics, hosting, email provider, SPF, DMARC and SSL expiry per site. MCP tool name: albamediagroup--alba-website-tech-profile (not public yet)
 
 ## Examples
 - [Integrations for Claude, ChatGPT, Cursor, VS Code, LangChain, OpenAI Agents SDK, n8n, Make, Zapier](integrations/README.md)
-- [Tender Radar input, sample output and API scripts](tender-radar/README.md)
+- [Global Tender Radar: input, sample output, API scripts, n8n workflow](tender-radar/README.md)
+- [Dataset Merge & Dedupe: input, sample output, API scripts, n8n workflow](dataset-dedupe/README.md)
+- [Domain Expiry Monitor: input, sample output, API scripts, n8n workflow](domain-monitor/README.md)
+- [AI Readiness Audit: input, sample output, API scripts, n8n workflow](ai-readiness-audit/README.md)
+- [SEC EDGAR Radar: input, sample output, API scripts, n8n workflow](sec-edgar-radar/README.md)
+- [Product Recall Radar: input, sample output, API scripts, n8n workflow](recall-radar/README.md)
+- [Company Website Finder: input, sample output, API scripts, n8n workflow](company-website-finder/README.md)
+- [GitHub Repo Health: input, sample output, API scripts, n8n workflow](github-repo-health/README.md)
+- [Website Tech Stack & Email Security: input, sample output, API scripts, n8n workflow](website-tech-profile/README.md)

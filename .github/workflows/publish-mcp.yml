@@ -29,6 +29,15 @@ jobs:
           failed=0
           for dir in $(grep -v '^#' mcp-publish-list.txt | sed '/^\s*$/d'); do
             echo "::group::$dir"
+            name=$(jq -r .name "$dir/mcp/server.json")
+            version=$(jq -r .version "$dir/mcp/server.json")
+            # Skip a version the registry already has (the registry rejects re-publishing it).
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=${name}&version=latest" \
+                 | jq -e --arg n "$name" --arg v "$version" '.servers[] | select(.server.name == $n and .server.version == $v)' > /dev/null; then
+              echo "$name $version is already in the registry, skipped"
+              echo "::endgroup::"
+              continue
+            fi
             cp "$dir/mcp/server.json" server.json
             if ./mcp-publisher publish; then
               echo "published $dir"

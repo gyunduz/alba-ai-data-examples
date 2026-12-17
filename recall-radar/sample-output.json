@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cpsc:27137",
+    "source": "cpsc",
+    "productType": "consumer product",
+    "recallNumber": "27137",
+    "recallDate": "2026-12-17",
+    "title": "American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk of Serious Injury from Fall Hazard",
+    "products": [
+      "Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets"
+    ],
+    "hazards": [
+      "The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard."
+    ],
+    "reason": "The swing’s seats in the playground equipment can detach, posing a risk of serious injury from fall hazard.",
+    "classification": null,
+    "status": null,
+    "countries": [
+      "China"
+    ],
+    "quantity": "About 9,236 (In addition, about 1,278 were sold in Canada)",
+    "remedies": [
+      "Consumers should stop using the swing’s seats immediately and contact Vuly Play for a free replacement swing seat."
+    ],
+    "url": "https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+    "lastPublished": "2026-12-17",
+    "fetchedAt": "2026-12-17T19:49:30+00:00",
+    "changeType": "new"
+  }
+]

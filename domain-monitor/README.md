@@ -1,6 +1,6 @@
 # Domain Expiry & Availability Monitor (RDAP): integration examples
 
-> Status: in Apify Store review. The links and the MCP URL start working once it is public.
+> Status: not public in the Apify Store yet. The links and the MCP URL start working once it is public.
 
 Expiry dates, days left, registrar, status codes and name servers from official RDAP registries. Scheduled runs can return only changes.
 
@@ -13,10 +13,20 @@ This folder holds examples only. The Actor's source code is not public.
 - Alerts when a domain is within N days of expiry
 - Checking whether a list of names is registered
 
+## Use it from an AI agent (MCP)
+- MCP server URL: `https://mcp.apify.com?tools=albamediagroup/alba-domain-monitor`
+- Tool name: `albamediagroup--alba-domain-monitor`
+- Sign in with Apify (OAuth) or send `Authorization: Bearer <APIFY_TOKEN>`. Client setups: [integrations](../integrations).
+
+Example prompts:
+- "When do example.com and python.org expire, and who is the registrar?"
+- "Which of my domains expire in the next 60 days?"
+
 ## Files
 - `input.example.json`: a working input. Edit it for your case.
 - `sample-output.json`: real output from a test run on 2026-12-17, shortened.
 - `api/run.sh` and `api/run.py`: run the Actor through the Apify API and get the results back in one call. Both read `APIFY_TOKEN` from your environment and cap spend with `MAX_CHARGE_USD` (default $0.50).
+- `n8n/scheduled-to-google-sheets.json`: an n8n workflow that runs the Actor on a schedule and writes the rows to Google Sheets.
 - `mcp/server.json`: an MCP server entry. Any MCP client can also connect directly to `https://mcp.apify.com?tools=albamediagroup/alba-domain-monitor` with Apify OAuth or a token.
 ## Quick start
 ```bash
@@ -25,4 +35,4 @@ bash api/run.sh               # or: python3 api/run.py input.example.json
 ```
 
 ## Other no-code options
-Apify's own Make, Zapier and n8n integrations work with this Actor: run it, then read the dataset items. See the root README.
+Apify's own Make and Zapier apps work with this Actor: run it, then read the dataset items. See [integrations](../integrations).

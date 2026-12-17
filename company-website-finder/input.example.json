@@ -1,0 +1,10 @@
+{
+  "companies": [
+    "Siemens | DE",
+    "Shopify",
+    "Patagonia"
+  ],
+  "language": "en",
+  "guessDomains": true,
+  "includeNotFound": true
+}

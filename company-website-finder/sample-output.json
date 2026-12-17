@@ -1,0 +1,64 @@
+[
+  {
+    "input": "Siemens | DE",
+    "companyName": "Siemens",
+    "website": "https://www.siemens.com/",
+    "domain": "siemens.com",
+    "found": true,
+    "confidence": "high",
+    "method": "wikidata",
+    "matchedName": "Siemens",
+    "description": "German multinational conglomerate company",
+    "wikidataId": "Q81230",
+    "wikidataUrl": "https://www.wikidata.org/wiki/Q81230",
+    "countryCodes": [
+      "DE"
+    ],
+    "countryHint": "DE",
+    "alternatives": [
+      {
+        "name": "Siemens Healthineers",
+        "website": "https://www.corporate.siemens-healthineers.com/",
+        "wikidataId": "Q472451",
+        "description": "German company"
+      }
+    ],
+    "error": null
+  },
+  {
+    "input": "Shopify",
+    "companyName": "Shopify",
+    "website": "https://www.shopify.com",
+    "domain": "shopify.com",
+    "found": true,
+    "confidence": "high",
+    "method": "wikidata",
+    "matchedName": "Shopify",
+    "description": "Canadian e-commerce company",
+    "wikidataId": "Q7501150",
+    "wikidataUrl": "https://www.wikidata.org/wiki/Q7501150",
+    "countryCodes": [
+      "CA"
+    ],
+    "countryHint": null,
+    "alternatives": [],
+    "error": null
+  },
+  {
+    "input": "Zzqx Nonexistent Widgets Ltd",
+    "companyName": "Zzqx Nonexistent Widgets Ltd",
+    "website": null,
+    "domain": null,
+    "found": false,
+    "confidence": null,
+    "method": "not-found",
+    "matchedName": null,
+    "description": null,
+    "wikidataId": null,
+    "wikidataUrl": null,
+    "countryCodes": [],
+    "countryHint": null,
+    "alternatives": [],
+    "error": null
+  }
+]

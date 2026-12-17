@@ -1,0 +1,11 @@
+{
+  "websites": [
+    "shopify.com",
+    "wordpress.org",
+    "stripe.com"
+  ],
+  "checkEmailSecurity": true,
+  "checkCertificate": true,
+  "includeEvidence": false,
+  "trackChanges": false
+}

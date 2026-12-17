@@ -1,0 +1,11 @@
+{
+  "repositories": [
+    "psf/requests",
+    "pallets/flask",
+    "expressjs/express"
+  ],
+  "includeReleases": true,
+  "includeScorecard": true,
+  "trackGrowth": true,
+  "stateKey": "my-dependencies"
+}

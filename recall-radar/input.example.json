@@ -1,0 +1,16 @@
+{
+  "sources": [
+    "cpsc",
+    "fda-food",
+    "fda-drug",
+    "fda-device"
+  ],
+  "sinceDays": 30,
+  "keywords": [
+    "battery",
+    "baby"
+  ],
+  "maxResultsPerSource": 20,
+  "monitoringMode": false,
+  "monitorName": "my-watchlist"
+}

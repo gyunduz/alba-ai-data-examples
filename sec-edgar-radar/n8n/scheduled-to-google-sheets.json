@@ -1,0 +1,142 @@
+{
+  "name": "SEC EDGAR Radar: scheduled run to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SEC EDGAR Radar to Google Sheets\n\nRuns the **SEC EDGAR Radar** Actor on Apify every morning and appends the rows to a Google Sheet.\n\n**Set up**\n- Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`. Never paste the token into a node.\n- Edit the JSON body in *Run SEC EDGAR Radar* for your case.\n- Pick your sheet in the last node and create a tab named `Filings`.\n\nPay-per-event: `maxTotalChargeUsd=0.50` in the URL caps each run.",
+        "height": 360,
+        "width": 420
+      },
+      "id": "365b4c9f-354e-569b-bf1b-6166e1c2932b",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "ab1da627-d12c-5317-9f9a-57fb9731a083",
+      "name": "Every morning at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/albamediagroup~alba-sec-edgar-radar/run-sync-get-dataset-items?timeout=280&maxTotalChargeUsd=0.50",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    \"AAPL\",\n    \"MSFT\"\n  ],\n  \"forms\": [\n    \"8-K\",\n    \"10-K\",\n    \"10-Q\"\n  ],\n  \"sinceDays\": 30,\n  \"maxFilingsPerCompany\": 10,\n  \"includeFinancials\": true,\n  \"monitoringMode\": false,\n  \"contactEmail\": \"you@example.com\"\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "86defe01-b0af-5bf7-a637-fd31d3bc74fd",
+      "name": "Run SEC EDGAR Radar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Google Sheets needs flat values: arrays become comma-separated text, objects become JSON.\nreturn $input.all().map(item => {\n  const row = {};\n  for (const [k, v] of Object.entries(item.json)) {\n    row[k] = Array.isArray(v) && v.every(x => typeof x !== 'object') ? v.join(', ')\n      : (v !== null && typeof v === 'object') ? JSON.stringify(v) : v;\n  }\n  return { json: row };\n});"
+      },
+      "id": "1900c598-e637-5526-a4f0-3e6848fa1e66",
+      "name": "Flatten for Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Filings"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "949dbdf1-f008-5eac-ac5e-fd43fa500570",
+      "name": "Append to sheet Filings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Run SEC EDGAR Radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SEC EDGAR Radar": {
+      "main": [
+        [
+          {
+            "node": "Flatten for Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten for Sheets": {
+      "main": [
+        [
+          {
+            "node": "Append to sheet Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

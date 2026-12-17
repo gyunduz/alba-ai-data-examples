@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-github-repo-health",
+  "title": "GitHub Repo Health (stars, license, security)",
+  "description": "Check GitHub repos in bulk: stars, license, releases, OpenSSF score and a 0-100 health score.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-github-repo-health",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "github-repo-health"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-github-repo-health",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
