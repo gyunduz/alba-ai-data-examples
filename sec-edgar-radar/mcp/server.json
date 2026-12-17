@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-sec-edgar-radar",
+  "title": "SEC EDGAR Radar: Filings & Financials",
+  "description": "Track new SEC filings (8-K items, 10-K, 10-Q) and key XBRL financials by ticker.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-sec-edgar-radar",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "sec-edgar-radar"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-sec-edgar-radar",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

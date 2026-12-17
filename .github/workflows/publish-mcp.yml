@@ -1,0 +1,42 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mcp-publish-list.txt"
+      - "*/mcp/server.json"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # GitHub OIDC login to the MCP Registry, no secret needed
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish listed servers
+        run: |
+          failed=0
+          for dir in $(grep -v '^#' mcp-publish-list.txt | sed '/^\s*$/d'); do
+            echo "::group::$dir"
+            cp "$dir/mcp/server.json" server.json
+            if ./mcp-publisher publish; then
+              echo "published $dir"
+            else
+              echo "::warning::publish failed for $dir (an unchanged version is rejected; bump version in server.json)"
+              failed=1
+            fi
+            rm -f server.json
+            echo "::endgroup::"
+          done
+          exit $failed

@@ -1,0 +1,10 @@
+# ALBA AI DATA tools
+
+> Apify Actors by ALBA AI DATA, usable by AI agents through the hosted Apify MCP server (https://mcp.apify.com?tools=albamediagroup/<actor-name>) and from code, n8n, Make and Zapier. Pay per result.
+
+## Tools
+- [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar): public tenders that fit a company, scored 0-100 with reasons, from EU TED, UK Find a Tender, World Bank, CanadaBuys and SAM.gov. MCP tool name: albamediagroup--alba-tender-radar
+
+## Examples
+- [Integrations for Claude, ChatGPT, Cursor, VS Code, LangChain, OpenAI Agents SDK, n8n, Make, Zapier](integrations/README.md)
+- [Tender Radar input, sample output and API scripts](tender-radar/README.md)

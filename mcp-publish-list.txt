@@ -1,0 +1,4 @@
+# Folders whose mcp/server.json is published to the official MCP Registry.
+# Add a folder only after its Actor is public in Apify Store, because the
+# registry requires the remote URL to work for everyone.
+tender-radar

@@ -1,0 +1,16 @@
+{
+  "companies": [
+    "AAPL",
+    "MSFT"
+  ],
+  "forms": [
+    "8-K",
+    "10-K",
+    "10-Q"
+  ],
+  "sinceDays": 30,
+  "maxFilingsPerCompany": 10,
+  "includeFinancials": true,
+  "monitoringMode": false,
+  "contactEmail": "you@example.com"
+}

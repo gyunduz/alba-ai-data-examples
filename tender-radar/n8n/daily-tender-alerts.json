@@ -1,0 +1,458 @@
+{
+  "name": "Daily public tender alerts to Google Sheets (EU TED, UK, World Bank, Canada)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily public tender alerts to Google Sheets\n\nEvery morning this workflow asks the **Global Tender Radar** Actor on Apify for public tenders that match your profile (EU TED, UK Find a Tender, World Bank, CanadaBuys) and writes them to a Google Sheet. Each row has a 0-100 relevance score with the reasons, the deadline, the value and a link to the notice where the portal gives one.\n\nAfter the first run you only get tenders that are **new or changed** (new deadline, value, cancelled, closed, awarded). Rows are matched on `id`, so a changed tender updates its row instead of adding a copy.\n\n### Requirements\n- Apify account and API token\n- Google account with a sheet\n\n### Cost\nThe Actor charges $3 per 1,000 delivered tenders and $0.001 per run. A day with nothing new costs $0.001.",
+        "height": 420,
+        "width": 440,
+        "color": 5
+      },
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -160
+      ],
+      "id": "c5085b7b-cac7-4b62-be70-cf11e27aa28e"
+    },
+    {
+      "parameters": {
+        "content": "### 1. Set up\n- Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`. Never paste the token into a node.\n- Create a sheet with a tab `Tenders` and this header row:\n`id, changeType, relevanceScore, title, buyerName, buyerCountry, deadline, daysLeft, estimatedValue, currency, url, source, relevanceReasons, changedFields`\n- Paste the sheet URL into **Write tenders to Google Sheet**.",
+        "height": 300,
+        "width": 400
+      },
+      "name": "Setup note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "0bf3a9b9-88ce-4d0f-bec5-9748ee741630"
+    },
+    {
+      "parameters": {
+        "content": "### 2. Your tender profile\nEdit the fields here: keywords and CPV codes as comma-separated text, sources from `ted, uk_fts, worldbank, canadabuys`, countries as ISO codes (empty = all). Use a new **monitorName** for each profile; the Actor remembers per name what it already sent.",
+        "height": 220,
+        "width": 380
+      },
+      "name": "Profile note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -300
+      ],
+      "id": "a8713ba4-9886-4d87-8602-81d3fad0e878"
+    },
+    {
+      "parameters": {
+        "content": "### 3. Behaviour and limits\n- Empty days: the run returns no tenders and nothing is written.\n- Retries are safe: a monitor runs once at a time, and a second overlapping run stops with only the $0.001 start fee.\n- Coverage is limited to the portals above. Keywords match the notice language, so CPV codes matter for EU tenders.",
+        "height": 240,
+        "width": 420
+      },
+      "name": "Behaviour note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -320
+      ],
+      "id": "8ba02c54-63bc-410d-9d33-50843fd02753"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Every morning at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "63f2691d-e262-45e7-80a1-c53e40d6ca14"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3d3b683-358f-491f-8097-54de24473d53",
+              "name": "keywords",
+              "value": "software, cloud, cybersecurity, IT services, data centre, network infrastructure, SaaS, digital platform, penetration testing, information security",
+              "type": "string"
+            },
+            {
+              "id": "ff92334b-e7b6-42e9-a833-de8c497bf8bd",
+              "name": "excludeKeywords",
+              "value": "catering, cleaning, furniture, printing",
+              "type": "string"
+            },
+            {
+              "id": "a8fafdb6-6ad4-48c1-b776-ca66bdd2082f",
+              "name": "cpvCodes",
+              "value": "72000000, 48000000, 30200000, 32420000",
+              "type": "string"
+            },
+            {
+              "id": "bcfdc0e1-409e-4807-b026-41ec6559d907",
+              "name": "countries",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ffacc647-7376-4679-9118-9841652a11f5",
+              "name": "sources",
+              "value": "ted, uk_fts, worldbank, canadabuys",
+              "type": "string"
+            },
+            {
+              "id": "f97cafd2-26c6-4325-923c-8266e1aafad7",
+              "name": "minRelevanceScore",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "43a96417-d3dc-4110-a063-dab590bcc77b",
+              "name": "minDaysLeft",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "541f17fd-5729-4024-9140-f8d73b71207b",
+              "name": "maxResults",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "794a337a-f11d-4681-8790-55920fd5bb51",
+              "name": "monitorName",
+              "value": "n8n-daily-tenders",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Your tender profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "f168e179-6519-49db-a367-f1a8bb7284b7"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/albamediagroup~alba-tender-radar/run-sync-get-dataset-items?timeout=280&memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ keywords: ($json.keywords || '').split(',').map(s => s.trim()).filter(Boolean), excludeKeywords: ($json.excludeKeywords || '').split(',').map(s => s.trim()).filter(Boolean), cpvCodes: ($json.cpvCodes || '').split(',').map(s => s.trim()).filter(Boolean), countries: ($json.countries || '').split(',').map(s => s.trim()).filter(Boolean), sources: ($json.sources || '').split(',').map(s => s.trim()).filter(Boolean), minRelevanceScore: $json.minRelevanceScore, minDaysLeft: $json.minDaysLeft, maxResults: $json.maxResults, monitorName: $json.monitorName, onlyNew: true, onlyOpen: true, postedWithinDays: 2, includeDescription: true }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "name": "Get new and changed tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "id": "7576bb41-53cd-4bd4-b6b5-fe4dbf025566"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "67427e9d-2677-4bc8-89bd-4e1286d9ceea",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Any tenders today?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "a625d228-2724-4b36-a18c-f88c9834afad"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Tenders"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "changeType": "={{ $json.changeType }}",
+            "relevanceScore": "={{ $json.relevanceScore }}",
+            "title": "={{ $json.title }}",
+            "buyerName": "={{ $json.buyerName }}",
+            "buyerCountry": "={{ $json.buyerCountry }}",
+            "deadline": "={{ $json.deadline }}",
+            "daysLeft": "={{ $json.daysLeft }}",
+            "estimatedValue": "={{ $json.estimatedValue }}",
+            "currency": "={{ $json.currency }}",
+            "url": "={{ $json.url }}",
+            "source": "={{ $json.source }}",
+            "relevanceReasons": "={{ ($json.relevanceReasons || []).join('; ') }}",
+            "changedFields": "={{ ($json.changedFields || []).join(', ') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "changeType",
+              "displayName": "changeType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "relevanceScore",
+              "displayName": "relevanceScore",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "buyerName",
+              "displayName": "buyerName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "buyerCountry",
+              "displayName": "buyerCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deadline",
+              "displayName": "deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "daysLeft",
+              "displayName": "daysLeft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estimatedValue",
+              "displayName": "estimatedValue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "relevanceReasons",
+              "displayName": "relevanceReasons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "changedFields",
+              "displayName": "changedFields",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Write tenders to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        -80
+      ],
+      "id": "11a11182-8b21-4072-955b-8cbe36429d84"
+    },
+    {
+      "parameters": {},
+      "name": "Nothing new today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        120
+      ],
+      "id": "1135e19f-2581-4bbb-99cc-b1a57afb0105"
+    }
+  ],
+  "connections": {
+    "Every morning at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Your tender profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your tender profile": {
+      "main": [
+        [
+          {
+            "node": "Get new and changed tenders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new and changed tenders": {
+      "main": [
+        [
+          {
+            "node": "Any tenders today?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any tenders today?": {
+      "main": [
+        [
+          {
+            "node": "Write tenders to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nothing new today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

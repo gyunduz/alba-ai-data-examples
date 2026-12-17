@@ -1,0 +1,8 @@
+{
+  "domains": [
+    "example.com",
+    "python.org"
+  ],
+  "monitoringMode": false,
+  "monitorName": "my-portfolio"
+}

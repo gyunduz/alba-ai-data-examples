@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-tender-radar",
+  "title": "Global Tender Radar",
+  "description": "Find public tenders that fit a company, scored 0-100 with reasons (TED, UK, World Bank).",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-tender-radar",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "tender-radar"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-tender-radar",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

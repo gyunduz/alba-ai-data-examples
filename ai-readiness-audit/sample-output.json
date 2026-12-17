@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://example.com",
+    "score": 48,
+    "grade": "D",
+    "aiBotsBlocked": [],
+    "llmsTxt": false,
+    "schemaTypes": [],
+    "title": "Example Domain",
+    "topFixes": [
+      "Add schema.org JSON-LD (Organization, WebSite, Product, Article, FAQPage) so AI can cite facts.",
+      "Render main content on the server; many AI crawlers do not run JavaScript.",
+      "Publish /llms.txt: a markdown file with '# Site name', a short summary and links to key pages."
+    ],
+    "checks": [
+      {
+        "check": "aiSearchAccess",
+        "label": "AI search and answer bots can read the page",
+        "status": "pass",
+        "points": 25,
+        "maxPoints": 25
+      },
+      {
+        "check": "llmsTxt",
+        "label": "llms.txt present and valid",
+        "status": "fail",
+        "points": 0,
+        "maxPoints": 10
+      },
+      {
+        "check": "structuredData",
+        "label": "Structured data (JSON-LD)",
+        "status": "fail",
+        "points": 0,
+        "maxPoints": 15
+      },
+      {
+        "check": "serverText",
+        "label": "Content visible without JavaScript",
+        "status": "fail",
+        "points": 3,
+        "maxPoints": 15
+      }
+    ],
+    "auditedAt": "2026-12-17T17:53:35+00:00",
+    "scoreMethod": "ALBA AI Readiness v1: ALBA AI DATA's own method, not a score from any AI company"
+  }
+]

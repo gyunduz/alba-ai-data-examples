@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-domain-monitor",
+  "title": "Domain Expiry & Availability Monitor (RDAP)",
+  "description": "Check domain expiry dates, registrar and status from official RDAP registries.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-domain-monitor",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "domain-monitor"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-domain-monitor",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

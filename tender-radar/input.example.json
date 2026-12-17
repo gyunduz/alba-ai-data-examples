@@ -1,0 +1,31 @@
+{
+  "keywords": [
+    "cloud",
+    "software",
+    "IT services"
+  ],
+  "excludeKeywords": [
+    "catering"
+  ],
+  "cpvCodes": [
+    "72000000"
+  ],
+  "countries": [
+    "DE",
+    "BE",
+    "SE",
+    "IT",
+    "IE"
+  ],
+  "sources": [
+    "ted",
+    "uk_fts"
+  ],
+  "minRelevanceScore": 30,
+  "minDaysLeft": 7,
+  "postedWithinDays": 2,
+  "onlyOpen": true,
+  "onlyNew": true,
+  "monitorName": "my-company",
+  "maxResults": 50
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "recordType": "filing",
+    "id": "filing:0001140361-26-042798",
+    "cik": 320193,
+    "ticker": "AAPL",
+    "companyName": "Apple Inc.",
+    "form": "8-K",
+    "filingDate": "2026-11-09",
+    "reportDate": "2026-11-05",
+    "accessionNumber": "0001140361-26-042798",
+    "items": [
+      {
+        "code": "8.01",
+        "label": "Other events"
+      },
+      {
+        "code": "9.01",
+        "label": "Financial statements and exhibits"
+      }
+    ],
+    "documentUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+    "isXbrl": true,
+    "fetchedAt": "2026-12-17T17:55:34+00:00"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ted:a1213f6a-dd06-4847-a157-b075f17c435c",
+    "source": "ted",
+    "sourceName": "TED - Tenders Electronic Daily (EU)",
+    "sourceNoticeId": "878954-2026",
+    "procurementId": "a1213f6a-dd06-4847-a157-b075f17c435c",
+    "url": "https://ted.europa.eu/en/notice/-/detail/878954-2026",
+    "title": "Aankoop van de licenties Identity Security Cloud (ISC) Business Plus Edition van SailPoint of gelijkwaardig, voor het beheer en de governance van identiteiten binnen LCM.",
+    "buyerName": "Centrale d'achat Groupe MC-CM asbl",
+    "buyerCountry": "BE",
+    "noticeType": "tender",
+    "publishedAt": "2026-12-17T00:00:00+01:00",
+    "deadline": "2027-01-20T00:00:00+01:00",
+    "daysLeft": 33,
+    "estimatedValue": null,
+    "currency": null,
+    "classifications": [
+      {
+        "scheme": "CPV",
+        "code": "72000000"
+      },
+      {
+        "scheme": "CPV",
+        "code": "72268000"
+      }
+    ],
+    "contractType": "services",
+    "relevanceScore": 100,
+    "matchedKeywords": [
+      "cloud",
+      "software",
+      "IT services"
+    ],
+    "relevanceReasons": [
+      "title matches cloud (+40)",
+      "text matches software, IT services (+25)",
+      "classification CPV:72000000, CPV:72268000, CPV:72212730 (+30)",
+      "10+ days to prepare a bid (+5)"
+    ],
+    "changeType": "new",
+    "license": "© European Union, TED (ted.europa.eu). Reuse authorised under Commission Decision 2011/833/EU."
+  },
+  {
+    "id": "ted:eff993bc-d702-4624-a0a0-ff14d505ea03",
+    "source": "ted",
+    "sourceNoticeId": "873775-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/873775-2026",
+    "title": "IT-konsulter - Systemutveckling, Data, Cloud och tekniska specialisttjänster.",
+    "buyerName": "Nordion Energi AB",
+    "buyerCountry": "SE",
+    "noticeType": "tender",
+    "publishedAt": "2026-12-16T00:00:00+01:00",
+    "deadline": "2026-12-28",
+    "daysLeft": 11,
+    "estimatedValue": 80000000,
+    "currency": "SEK",
+    "classifications": [
+      {
+        "scheme": "CPV",
+        "code": "72200000"
+      }
+    ],
+    "contractType": "services",
+    "relevanceScore": 100,
+    "relevanceReasons": [
+      "title matches cloud (+40)",
+      "text matches software (+20)",
+      "classification CPV:72200000 (+30)",
+      "10+ days to prepare a bid (+5)",
+      "estimated value published (+5)"
+    ],
+    "changeType": "new",
+    "license": "© European Union, TED (ted.europa.eu). Reuse authorised under Commission Decision 2011/833/EU."
+  }
+]

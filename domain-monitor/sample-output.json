@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "example.com",
+    "registered": true,
+    "availability": "registered",
+    "registrar": "RESERVED-Internet Assigned Numbers Authority",
+    "registrarIanaId": "376",
+    "createdAt": "1995-08-14T04:00:00Z",
+    "expiresAt": "2027-08-13T04:00:00Z",
+    "daysToExpiry": 239,
+    "statuses": [
+      "client delete prohibited",
+      "client transfer prohibited",
+      "client update prohibited"
+    ],
+    "pendingDelete": false,
+    "nameservers": [
+      "elliott.ns.cloudflare.com",
+      "hera.ns.cloudflare.com"
+    ],
+    "dnssec": true,
+    "rdapUrl": "https://rdap.verisign.com/com/v1/domain/example.com",
+    "checkedAt": "2026-12-17T17:53:25+00:00"
+  },
+  {
+    "domain": "python.org",
+    "registered": true,
+    "availability": "registered",
+    "registrar": "Gandi SAS",
+    "registrarIanaId": "81",
+    "createdAt": "1995-03-27T05:00:00.545Z",
+    "expiresAt": "2033-03-28T05:00:00Z",
+    "daysToExpiry": 2293,
+    "statuses": [
+      "client transfer prohibited"
+    ],
+    "pendingDelete": false,
+    "dnssec": false,
+    "rdapUrl": "https://rdap.publicinterestregistry.org/rdap/domain/python.org",
+    "checkedAt": "2026-12-17T17:53:25+00:00"
+  }
+]

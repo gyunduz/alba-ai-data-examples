@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-ai-readiness-audit",
+  "title": "AI Readiness Audit (GEO / AEO)",
+  "description": "Score a website 0-100 for AI search readiness (robots, llms.txt, JSON-LD) with top fixes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-ai-readiness-audit",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "ai-readiness-audit"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-ai-readiness-audit",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

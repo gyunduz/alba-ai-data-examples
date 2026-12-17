@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "name": "Acme Inc",
+      "domain": "acme.com"
+    },
+    {
+      "name": "Acme Inc",
+      "domain": "acme.com"
+    },
+    {
+      "name": "Beta LLC",
+      "domain": "beta.io"
+    }
+  ],
+  "matchFields": [
+    {
+      "field": "name",
+      "kind": "company"
+    },
+    {
+      "field": "domain",
+      "kind": "domain",
+      "weight": 2
+    }
+  ],
+  "threshold": 90,
+  "matchMode": "fuzzy",
+  "mergeStrategy": "mostComplete",
+  "output": "unique"
+}

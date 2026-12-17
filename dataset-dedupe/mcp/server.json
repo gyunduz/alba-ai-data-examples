@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-dataset-dedupe",
+  "title": "Dataset Merge & Dedupe",
+  "description": "Merge datasets and remove exact and fuzzy duplicates of companies, domains and phones.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-dataset-dedupe",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "dataset-dedupe"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-dataset-dedupe",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

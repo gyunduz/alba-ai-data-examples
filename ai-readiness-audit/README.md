@@ -1,0 +1,28 @@
+# AI Readiness Audit (GEO / AEO): integration examples
+
+> Status: in Apify Store review. The links and the MCP URL start working once it is public.
+
+Scores how readable a website is for AI search and assistants (AI crawler access, llms.txt, JSON-LD, text without JavaScript, headings, meta) with the top 3 fixes. Score method is ALBA AI DATA's own, not any AI company's.
+
+Actor: [albamediagroup/alba-ai-readiness-audit](https://apify.com/albamediagroup/alba-ai-readiness-audit). Price: $0.003 per site audited, plus $0.001 per run start (Apify pay-per-event; you pay only for results).
+
+This folder holds examples only. The Actor's source code is not public.
+
+## What people use it for
+- An audit of your own site before a GEO/AEO project
+- A before/after check for client sites
+- A monthly monitor that flags score changes
+
+## Files
+- `input.example.json`: a working input. Edit it for your case.
+- `sample-output.json`: real output from a test run on 2026-12-17, shortened.
+- `api/run.sh` and `api/run.py`: run the Actor through the Apify API and get the results back in one call. Both read `APIFY_TOKEN` from your environment and cap spend with `MAX_CHARGE_USD` (default $0.50).
+- `mcp/server.json`: an MCP server entry. Any MCP client can also connect directly to `https://mcp.apify.com?tools=albamediagroup/alba-ai-readiness-audit` with Apify OAuth or a token.
+## Quick start
+```bash
+export APIFY_TOKEN=...        # from Apify Console > Settings > API & Integrations
+bash api/run.sh               # or: python3 api/run.py input.example.json
+```
+
+## Other no-code options
+Apify's own Make, Zapier and n8n integrations work with this Actor: run it, then read the dataset items. See the root README.
