@@ -4,14 +4,15 @@
 
 ## Tools
 - [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar): public tenders that fit your company, scored 0-100 with reasons (EU TED, UK Find a Tender, World Bank, CanadaBuys, SAM.gov). MCP tool name: albamediagroup--alba-tender-radar
-- [Dataset Merge & Dedupe](https://apify.com/albamediagroup/alba-dataset-dedupe): merge datasets and remove exact and fuzzy duplicates, with explained scores. MCP tool name: albamediagroup--alba-dataset-dedupe (not public yet)
-- [Domain Expiry Monitor](https://apify.com/albamediagroup/alba-domain-monitor): expiry dates, registrar and status from official RDAP registries. MCP tool name: albamediagroup--alba-domain-monitor (not public yet)
-- [AI Readiness Audit](https://apify.com/albamediagroup/alba-ai-readiness-audit): website score for AI search and assistants (GEO/AEO), with top fixes. MCP tool name: albamediagroup--alba-ai-readiness-audit (not public yet)
-- [SEC EDGAR Radar](https://apify.com/albamediagroup/alba-sec-edgar-radar): new SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker. MCP tool name: albamediagroup--alba-sec-edgar-radar (not public yet)
-- [Product Recall Radar](https://apify.com/albamediagroup/alba-recall-radar): uS product recalls from CPSC and FDA in one format, with monitoring. MCP tool name: albamediagroup--alba-recall-radar (not public yet)
+- [Dataset Deduplication & Fuzzy Matching (CSV, JSON, Apify)](https://apify.com/albamediagroup/alba-dataset-dedupe): merge datasets and remove exact and fuzzy duplicates, with explained scores. MCP tool name: albamediagroup--alba-dataset-dedupe
+- [Domain Expiry & Availability Checker (RDAP WHOIS alternative)](https://apify.com/albamediagroup/alba-domain-monitor): expiry dates, registrar and status from official RDAP registries. MCP tool name: albamediagroup--alba-domain-monitor
+- [AI SEO / GEO Audit: llms.txt, AI Crawler & Schema Checker](https://apify.com/albamediagroup/alba-ai-readiness-audit): website score for AI search and assistants (GEO/AEO), with top fixes. MCP tool name: albamediagroup--alba-ai-readiness-audit
+- [SEC EDGAR Filings & XBRL Financials API (8-K, 10-K, 10-Q)](https://apify.com/albamediagroup/alba-sec-edgar-radar): new SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker. MCP tool name: albamediagroup--alba-sec-edgar-radar
+- [Product Recall Radar](https://apify.com/albamediagroup/alba-recall-radar): US product recalls from CPSC and FDA in one format, with monitoring. MCP tool name: albamediagroup--alba-recall-radar (not public yet)
 - [Company Website Finder](https://apify.com/albamediagroup/alba-company-website-finder): company names to official websites and domains, with confidence. MCP tool name: albamediagroup--alba-company-website-finder (not public yet)
 - [GitHub Repo Health](https://apify.com/albamediagroup/alba-github-repo-health): stars, license, releases, OpenSSF score and a 0-100 health score per repo. MCP tool name: albamediagroup--alba-github-repo-health (not public yet)
-- [Website Tech Stack & Email Security](https://apify.com/albamediagroup/alba-website-tech-profile): cMS, analytics, hosting, email provider, SPF, DMARC and SSL expiry per site. MCP tool name: albamediagroup--alba-website-tech-profile (not public yet)
+- [Website Tech Stack & Email Security](https://apify.com/albamediagroup/alba-website-tech-profile): CMS, analytics, hosting, email provider, SPF, DMARC and SSL expiry per site. MCP tool name: albamediagroup--alba-website-tech-profile (not public yet)
+- [Regulatory Change Monitor](https://apify.com/albamediagroup/alba-regulatory-monitor): new Federal Register rules, comment deadlines and UK legislation, filtered by agency and keyword. MCP tool name: albamediagroup--alba-regulatory-monitor (not public yet)
 
 ## Examples
 - [Integrations for Claude, ChatGPT, Cursor, VS Code, LangChain, OpenAI Agents SDK, n8n, Make, Zapier](integrations/README.md)
@@ -24,3 +25,7 @@
 - [Company Website Finder: input, sample output, API scripts, n8n workflow](company-website-finder/README.md)
 - [GitHub Repo Health: input, sample output, API scripts, n8n workflow](github-repo-health/README.md)
 - [Website Tech Stack & Email Security: input, sample output, API scripts, n8n workflow](website-tech-profile/README.md)
+- [Regulatory Change Monitor: input, sample output, API scripts, n8n workflow](regulatory-monitor/README.md)
+
+## Use cases
+- [Recurring jobs with these tools: tender alerts, domain expiry, SEC 8-K alerts, AI search audit, dedupe](use-cases/README.md)

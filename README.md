@@ -7,14 +7,18 @@ This repository contains examples and documentation only. It contains no Actor s
 | Tool | What it does | Status | Folder |
 |---|---|---|---|
 | [Global Tender Radar](https://apify.com/albamediagroup/alba-tender-radar) | Public tenders that fit your company, scored 0-100 with reasons (EU TED, UK Find a Tender, World Bank, CanadaBuys, SAM.gov) | Live | [tender-radar](tender-radar) |
-| Dataset Merge & Dedupe | Merge datasets and remove exact and fuzzy duplicates, with explained scores | Not public yet | [dataset-dedupe](dataset-dedupe) |
-| Domain Expiry Monitor | Expiry dates, registrar and status from official RDAP registries | Not public yet | [domain-monitor](domain-monitor) |
-| AI Readiness Audit | Website score for AI search and assistants (GEO/AEO), with top fixes | Not public yet | [ai-readiness-audit](ai-readiness-audit) |
-| SEC EDGAR Radar | New SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker | Not public yet | [sec-edgar-radar](sec-edgar-radar) |
+| [Dataset Deduplication & Fuzzy Matching (CSV, JSON, Apify)](https://apify.com/albamediagroup/alba-dataset-dedupe) | Merge datasets and remove exact and fuzzy duplicates, with explained scores | Live | [dataset-dedupe](dataset-dedupe) |
+| [Domain Expiry & Availability Checker (RDAP WHOIS alternative)](https://apify.com/albamediagroup/alba-domain-monitor) | Expiry dates, registrar and status from official RDAP registries | Live | [domain-monitor](domain-monitor) |
+| [AI SEO / GEO Audit: llms.txt, AI Crawler & Schema Checker](https://apify.com/albamediagroup/alba-ai-readiness-audit) | Website score for AI search and assistants (GEO/AEO), with top fixes | Live | [ai-readiness-audit](ai-readiness-audit) |
+| [SEC EDGAR Filings & XBRL Financials API (8-K, 10-K, 10-Q)](https://apify.com/albamediagroup/alba-sec-edgar-radar) | New SEC filings (8-K, 10-K, 10-Q) and key XBRL financials by ticker | Live | [sec-edgar-radar](sec-edgar-radar) |
 | Product Recall Radar | US product recalls from CPSC and FDA in one format, with monitoring | Not public yet | [recall-radar](recall-radar) |
 | Company Website Finder | Company names to official websites and domains, with confidence | Not public yet | [company-website-finder](company-website-finder) |
 | GitHub Repo Health | Stars, license, releases, OpenSSF score and a 0-100 health score per repo | Not public yet | [github-repo-health](github-repo-health) |
 | Website Tech Stack & Email Security | CMS, analytics, hosting, email provider, SPF, DMARC and SSL expiry per site | Not public yet | [website-tech-profile](website-tech-profile) |
+| Regulatory Change Monitor | New Federal Register rules, comment deadlines and UK legislation, filtered by agency and keyword | Not public yet | [regulatory-monitor](regulatory-monitor) |
+
+## Use cases
+Step-by-step pages for recurring jobs (daily tender alerts, domain expiry monitoring, SEC 8-K alerts, AI search audits, lead list dedupe): [use-cases](use-cases).
 
 ## Use it from an AI agent (MCP)
 Point any MCP client to the hosted Apify MCP server with the tool you want:

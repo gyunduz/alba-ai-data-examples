@@ -1,6 +1,6 @@
-# Dataset Merge & Dedupe: integration examples
+# Dataset Deduplication & Fuzzy Matching (CSV, JSON, Apify): integration examples
 
-> Status: not public in the Apify Store yet. The links and the MCP URL start working once it is public.
+> Status: live in the Apify Store: [Dataset Deduplication & Fuzzy Matching (CSV, JSON, Apify)](https://apify.com/albamediagroup/alba-dataset-dedupe). Pay per result, no subscription.
 
 Merge Apify datasets, CSV/JSON files and pasted rows, then find exact and fuzzy duplicates of companies, domains, emails and phones. Every merge is explained with a 0-100 score.
 

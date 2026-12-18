@@ -2,3 +2,7 @@
 # Add a folder only after its Actor is public in Apify Store, because the
 # registry requires the remote URL to work for everyone.
 tender-radar
+dataset-dedupe
+domain-monitor
+sec-edgar-radar
+ai-readiness-audit

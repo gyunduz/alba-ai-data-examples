@@ -1,0 +1,95 @@
+[
+  {
+    "id": "fr:2026-25756",
+    "source": "federal-register",
+    "jurisdiction": "US",
+    "documentNumber": "2026-25756",
+    "title": "Short Position and Short Activity Reporting",
+    "documentType": "Proposed Rule",
+    "abstract": "The Securities and Exchange Commission is proposing to amend a rule and to rescind a related form under the Securities Exchange Act of 1934 ... (shortened)",
+    "action": "Proposed rule.",
+    "agencies": [
+      "Securities and Exchange Commission"
+    ],
+    "agencySlugs": [
+      "securities-and-exchange-commission"
+    ],
+    "publicationDate": "2026-12-17",
+    "effectiveDate": "2026-12-17",
+    "commentsCloseDate": "2027-02-16",
+    "filedAt": null,
+    "significant": null,
+    "citation": "91 FR 83638",
+    "docketIds": [
+      "Release No. 34-107135",
+      "File No. S7-2026-43"
+    ],
+    "regulationIds": [
+      "3235-AN72"
+    ],
+    "cfrReferences": [
+      "17 CFR 240",
+      "17 CFR 249"
+    ],
+    "topics": [
+      "Reporting and recordkeeping requirements",
+      "Securities"
+    ],
+    "legislationType": null,
+    "year": null,
+    "number": null,
+    "madeDate": null,
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25756/short-position-and-short-activity-reporting",
+    "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25756.pdf",
+    "commentUrl": null,
+    "fetchedAt": "2026-12-17T20:10:44+00:00",
+    "changeType": "new"
+  },
+  {
+    "id": "fr:2026-25711",
+    "source": "federal-register",
+    "jurisdiction": "US",
+    "documentNumber": "2026-25711",
+    "title": "Broker-Dealer Financial Responsibility Rules as Applied to Tokenized Securities and Non-Security Crypto Assets",
+    "documentType": "Proposed Rule",
+    "abstract": "The Securities and Exchange Commission proposes to amend the net capital, customer protection, books and records, reporting, notification, and securities count rules for broker-dealers ... (shortened)",
+    "action": "Proposed rule.",
+    "agencies": [
+      "Securities and Exchange Commission"
+    ],
+    "agencySlugs": [
+      "securities-and-exchange-commission"
+    ],
+    "publicationDate": "2026-12-17",
+    "effectiveDate": "2026-12-17",
+    "commentsCloseDate": "2027-02-16",
+    "filedAt": null,
+    "significant": true,
+    "citation": "91 FR 83412",
+    "docketIds": [
+      "Release No. 34-107081",
+      "File No. S7-2026-41"
+    ],
+    "regulationIds": [
+      "3235-AN48"
+    ],
+    "cfrReferences": [
+      "17 CFR 240",
+      "17 CFR 249"
+    ],
+    "topics": [
+      "Brokers",
+      "Reporting and recordkeeping requirements",
+      "Securities"
+    ],
+    "legislationType": null,
+    "year": null,
+    "number": null,
+    "madeDate": null,
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security",
+    "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25711.pdf",
+    "commentUrl": null,
+    "fetchedAt": "2026-12-17T20:10:44+00:00",
+    "changeType": "new"
+  }
+]

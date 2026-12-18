@@ -1,6 +1,6 @@
-# AI Readiness Audit (GEO / AEO): integration examples
+# AI SEO / GEO Audit: llms.txt, AI Crawler & Schema Checker: integration examples
 
-> Status: not public in the Apify Store yet. The links and the MCP URL start working once it is public.
+> Status: live in the Apify Store: [AI SEO / GEO Audit: llms.txt, AI Crawler & Schema Checker](https://apify.com/albamediagroup/alba-ai-readiness-audit). Pay per result, no subscription.
 
 Scores how readable a website is for AI search and assistants (AI crawler access, llms.txt, JSON-LD, text without JavaScript, headings, meta) with the top 3 fixes. Score method is ALBA AI DATA's own, not any AI company's.
 

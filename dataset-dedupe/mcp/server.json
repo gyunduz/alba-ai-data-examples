@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gyunduz/alba-dataset-dedupe",
-  "title": "Dataset Merge & Dedupe",
+  "title": "Dataset Deduplication & Fuzzy Matching (CSV, JSON, Apify)",
   "description": "Merge datasets and remove exact and fuzzy duplicates of companies, domains and phones.",
   "version": "1.0.0",
   "websiteUrl": "https://apify.com/albamediagroup/alba-dataset-dedupe",

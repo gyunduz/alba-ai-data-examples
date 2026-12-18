@@ -1,6 +1,6 @@
-# SEC EDGAR Radar: Filings & Financials: integration examples
+# SEC EDGAR Filings & XBRL Financials API (8-K, 10-K, 10-Q): integration examples
 
-> Status: not public in the Apify Store yet. The links and the MCP URL start working once it is public.
+> Status: live in the Apify Store: [SEC EDGAR Filings & XBRL Financials API (8-K, 10-K, 10-Q)](https://apify.com/albamediagroup/alba-sec-edgar-radar). Pay per result, no subscription.
 
 New SEC filings (8-K with item names, 10-K, 10-Q, S-1, Form D) for US public companies by ticker or CIK, with key XBRL financials. Monitor mode returns only new filings.
 

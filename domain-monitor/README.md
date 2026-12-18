@@ -1,6 +1,6 @@
-# Domain Expiry & Availability Monitor (RDAP): integration examples
+# Domain Expiry & Availability Checker (RDAP WHOIS alternative): integration examples
 
-> Status: not public in the Apify Store yet. The links and the MCP URL start working once it is public.
+> Status: live in the Apify Store: [Domain Expiry & Availability Checker (RDAP WHOIS alternative)](https://apify.com/albamediagroup/alba-domain-monitor). Pay per result, no subscription.
 
 Expiry dates, days left, registrar, status codes and name servers from official RDAP registries. Scheduled runs can return only changes.
 

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "federal-register",
+    "fr-public-inspection",
+    "uk-legislation"
+  ],
+  "agencies": [
+    "securities-and-exchange-commission"
+  ],
+  "documentTypes": [
+    "RULE",
+    "PRORULE"
+  ],
+  "keywords": [
+    "reporting"
+  ],
+  "sinceDays": 7,
+  "significantOnly": false,
+  "maxResultsPerSource": 20,
+  "monitoringMode": true,
+  "monitorName": "my-regulatory-watch"
+}

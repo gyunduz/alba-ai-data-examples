@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gyunduz/alba-regulatory-monitor",
+  "title": "Regulatory Change Monitor (Federal Register & UK Legislation)",
+  "description": "New Federal Register rules, comment deadlines and UK legislation, filtered by agency and keyword.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/albamediagroup/alba-regulatory-monitor",
+  "repository": {
+    "url": "https://github.com/gyunduz/alba-ai-data-examples",
+    "source": "github",
+    "subfolder": "regulatory-monitor"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=albamediagroup/alba-regulatory-monitor",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your Apify API token>. Or sign in with OAuth in clients that support it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
