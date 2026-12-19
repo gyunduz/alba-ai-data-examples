@@ -19,3 +19,7 @@ Connect `https://mcp.apify.com?tools=albamediagroup/alba-sec-edgar-radar` and as
 
 ## What it costs
 $0.001 per filing or financial record plus $0.001 per run. Example: 30 tickers checked daily, with about 10 new records a day, is about $0.01 a day.
+
+---
+
+**Want this done for you?** We can run it and send you the result as a file or a recurring feed. Email data@alba.az with what you need; we reply with a sample and a price first.

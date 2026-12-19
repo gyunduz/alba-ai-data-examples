@@ -29,3 +29,6 @@
 
 ## Use cases
 - [Recurring jobs with these tools: tender alerts, domain expiry, SEC 8-K alerts, AI search audit, dedupe](use-cases/README.md)
+
+## Done for you
+- ALBA AI DATA can run these tools and deliver results as a one-off file or a recurring feed (email, Google Sheets, Slack, webhook). Contact: data@alba.az. A sample and a price are sent before any work starts.

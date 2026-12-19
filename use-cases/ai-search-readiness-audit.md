@@ -19,3 +19,7 @@ Connect `https://mcp.apify.com?tools=albamediagroup/alba-ai-readiness-audit` and
 
 ## What it costs
 $0.003 per site audited (unreachable sites are free) plus $0.001 per run. Example: 50 client sites is about $0.15.
+
+---
+
+**Want this done for you?** We can run it and send you the result as a file or a recurring feed. Email data@alba.az with what you need; we reply with a sample and a price first.

@@ -19,3 +19,7 @@ Connect `https://mcp.apify.com?tools=albamediagroup/alba-dataset-dedupe` and ask
 
 ## What it costs
 $0.00025 per input row (charged only after results are saved) plus $0.001 per run. Example: 10,000 rows is about $2.50.
+
+---
+
+**Want this done for you?** We can run it and send you the result as a file or a recurring feed. Email data@alba.az with what you need; we reply with a sample and a price first.

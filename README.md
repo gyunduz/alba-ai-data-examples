@@ -40,5 +40,15 @@ Sign in with Apify OAuth, or send `Authorization: Bearer <APIFY_TOKEN>`. Step-by
 - Keep your Apify token in an environment variable or your tool's credential store. Never commit it.
 - Data comes from official public sources. Source licences are named in the records where relevant.
 
+## Done for you
+
+Don't want to set this up yourself? We can run any of these tools for you and deliver the result:
+
+- a one-off file (CSV, Excel or Google Sheet), for example tenders that match your company, a cleaned and deduplicated company list, or expiry dates for your domains;
+- a recurring delivery (daily or weekly) to your email, Google Sheet, Slack or webhook;
+- a custom source or field that the tools don't cover yet.
+
+Email data@alba.az with what you need, the countries or sources, and how often. We reply with a sample, a price and a delivery date before any work starts.
+
 ## Contact
 ALBA AI DATA, data@alba.az. Requests for new sources, inputs or tools are welcome in GitHub Issues.
